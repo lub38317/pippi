@@ -1026,6 +1026,12 @@ function esc(s){
   });
 }
 function uid(){ return "t" + Date.now().toString(36) + Math.floor(Math.random()*900+100).toString(36); }
+function josaRo(s){
+  s = String(s);
+  var c = s.charCodeAt(s.length - 1);
+  var batchim = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28 !== 0) : false;
+  return s + (batchim ? "으로" : "로");
+}
 function sameDay(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
 
 var TODAY = new Date();
@@ -1996,7 +2002,7 @@ function setTrack(k){
   state.catTag = k;
   if(T.status === "running") T.segStart = Date.now();
   save(); renderTimer(); renderTrack();
-  toast(TRACKS[k].label + "로 전환", "지금부터 타이머 시간이 " + TRACKS[k].label + "에 쌓여요.", "🏷️");
+  toast(josaRo(TRACKS[k].label) + " 전환", "지금부터 타이머 시간이 " + TRACKS[k].label + "에 쌓여요.", "🏷️");
 }
 function quickAddTrack(min){
   var tag = trackTag();
