@@ -3104,7 +3104,24 @@ document.getElementById("idbRestore").addEventListener("click", function(){
   });
 });
 document.getElementById("exportJson").addEventListener("click", function(){
-  var payload = { app:"firstfit-routine-timer", version:2, exportedAt:new Date().toISOString(), data:state };
+  var r = rangeStats("all");
+  var days = r.list.slice().reverse().map(function(st){
+    var L = state.log[st.dk] || {};
+    return {
+      date: st.dk,
+      wake: st.wake || "",
+      bed: st.bed || "",
+      commute_in: L.commuteIn || "",
+      commute_out: L.commuteOut || "",
+      awake_minutes: Math.round(st.awake / 60000),
+      work_minutes: Math.round(st.catMs.work / 60000),
+      personal_minutes: Math.round(st.catMs.personal / 60000),
+      idle_minutes: Math.round(st.catMs.idle / 60000),
+      wake_ease: st.ease || "",
+      med: st.med, inhaler: st.inhaler, rollon: st.rollon
+    };
+  });
+  var payload = { app:"firstfit-routine-timer", version:2, exportedAt:new Date().toISOString(), data:state, days:days };
   var ok = download("firstfit-backup-" + stamp() + ".json", JSON.stringify(payload, null, 1), "application/json");
   toast(ok ? "JSON 백업 완료" : "백업 실패", ok ? "파일 앱에 저장해 두세요." : "브라우저가 다운로드를 막았어요.", ok ? "💾" : "⚠️");
 });
