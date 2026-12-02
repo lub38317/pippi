@@ -69,8 +69,8 @@ ul{padding:0;list-style:none}
 .photo-link:active{background:#dcecf1}
 .today{text-align:right;font-size:12px;color:var(--sub);line-height:1.35;padding-bottom:2px}
 .today b{display:block;color:var(--ink);font-weight:600;font-size:13px}
-.seg{max-width:430px;margin:4px auto 0;padding:4px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#e9eef0;border-radius:14px}
-.seg button{border-radius:11px;padding:8px 0;font-size:12.5px;font-weight:600;color:#6b7c85;transition:background .18s,color .18s}
+.seg{max-width:430px;margin:4px auto 0;padding:4px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#e9eef0;border-radius:14px}
+.seg button{border-radius:11px;padding:8px 0;font-size:12px;font-weight:600;color:#6b7c85;transition:background .18s,color .18s;letter-spacing:-.02em;white-space:nowrap}
 .seg button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,34,43,.12)}
 .seg-wrap{padding:0 18px 12px;position:relative;z-index:39}
 main{padding-top:16px}
@@ -148,14 +148,77 @@ main{padding-top:16px}
 .safe-txt small{display:block;font-size:10px;color:var(--muted);margin-top:1px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .safe-btn{height:26px;padding:0 10px;border-radius:8px;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green-deep);font-size:10.5px;font-weight:700;flex:none;letter-spacing:-.01em}
 
-/* ---------- wake ---------- */
-.wake-card{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:12px}
-.wake-label{font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:700}
-.wake-time{font-size:23px;font-weight:700;letter-spacing:-.01em;margin-top:1px;font-variant-numeric:tabular-nums;line-height:1.2}
-.wake-time.empty{color:#c3ced3}
-.wake-btns{display:flex;gap:6px}
-.wake-now{height:36px;padding:0 14px;border-radius:11px;background:var(--teal-soft);color:var(--teal);font-size:12.5px;font-weight:700}
-.wake-edit{height:36px;padding:0 12px;border-radius:11px;border:1px solid var(--line);color:var(--sub);font-size:12.5px;font-weight:600}
+/* ---------- 하루 리듬 (기상·출근·귀가·취침) ---------- */
+.day-card{padding:6px 14px 9px}
+.day-row{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line-soft)}
+.day-row:last-of-type{border-bottom:0}
+.day-lbl{font-size:10px;letter-spacing:.05em;color:var(--muted);font-weight:700;flex:none;width:48px;line-height:1.2}
+.day-inp{flex:1;min-width:0;width:100%;border:0;background:#f6f9fa;border-radius:10px;height:34px;padding:0 8px;font-size:17px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink);-webkit-appearance:none;appearance:none;outline:none;transition:background .15s,box-shadow .15s,color .15s}
+.day-inp:focus{background:#fff;box-shadow:inset 0 0 0 1.5px var(--green-bright)}
+.day-inp.empty{color:#c3ced3;font-weight:600}
+.day-inp::-webkit-date-and-time-value{text-align:center}
+.day-inp::-webkit-calendar-picker-indicator{opacity:.35;transform:scale(.85)}
+.day-now{height:34px;padding:0 11px;border-radius:10px;background:var(--teal-soft);color:var(--teal);font-size:11.5px;font-weight:700;white-space:nowrap;flex:none;line-height:1.2}
+.day-now:active{background:#dcecf1}
+.day-foot{display:flex;align-items:center;gap:6px;margin-top:7px;padding:7px 10px;background:var(--green-soft);border-radius:11px;font-size:11px;color:#3f7a55;font-weight:700;letter-spacing:-.01em;flex-wrap:wrap;line-height:1.3}
+.day-foot b{font-size:13px;color:var(--green-ink);font-variant-numeric:tabular-nums}
+.day-foot span{margin-left:auto;color:#4b7d5f;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- 타이머 분류 칩 ---------- */
+.track-row{display:flex;align-items:center;justify-content:center;gap:7px;margin:1px 0 3px}
+.track-lbl{font-size:9.5px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.track-chips{display:inline-flex;gap:3px;background:#f0f4f5;border-radius:999px;padding:3px}
+.track-chips button{border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;color:#7b8b92;line-height:1.25;transition:background .15s,color .15s}
+.track-chips button.on{background:#fff;color:var(--green-deep);box-shadow:0 1px 3px rgba(22,163,74,.24)}
+
+/* ---------- 시간 기록 ---------- */
+.track-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 9px}
+.track-sum div{background:#f6f9fa;border-radius:12px;padding:8px 10px;border:1px solid transparent}
+.track-sum div.on{background:var(--green-soft);border-color:var(--green-line)}
+.track-sum span{display:block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.track-sum b{font-size:14px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.track-sum div.on span{color:#4b7d5f}
+.track-sum div.on b{color:var(--green-ink)}
+.quick-add{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.quick-add button{height:36px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.quick-add button:active{background:var(--green-soft);border-color:var(--green-line);color:var(--green-deep)}
+
+/* ---------- 컨디션 · 케어 ---------- */
+.care-line{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+.care-line:last-child{border-bottom:0;padding-bottom:1px}
+.care-lbl{flex:1;min-width:0;font-size:13px;font-weight:600;letter-spacing:-.01em}
+.seg-mini{display:inline-flex;gap:3px;background:#f0f4f5;border-radius:10px;padding:3px;flex:none}
+.seg-mini button{border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:700;color:#7b8b92;white-space:nowrap;line-height:1.25;transition:background .15s,color .15s}
+.seg-mini button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,34,43,.14)}
+.seg-mini button.on.ok{color:var(--green-deep)}
+.seg-mini button.on.no{color:#c05a45}
+
+/* ---------- 하루 마무리 요약 ---------- */
+.sum-hero{background:linear-gradient(160deg,#eafaf0,#f7fdfa);border:1px solid #d8eddf;border-radius:18px;padding:13px 15px;margin:2px 0 4px}
+.sum-kicker{font-size:9.5px;letter-spacing:.13em;font-weight:800;color:#3f7a55}
+.sum-awake{font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--green-ink);font-variant-numeric:tabular-nums;line-height:1.18;margin-top:1px}
+.sum-awake small{font-size:12px;font-weight:700;color:#4b7d5f;letter-spacing:0;margin-left:4px}
+.sum-sub{font-size:11.5px;color:#4b7d5f;margin-top:2px;line-height:1.45;font-variant-numeric:tabular-nums}
+.sum-track{height:7px;border-radius:99px;background:#dcefe4;overflow:hidden;margin:9px 0 8px}
+.sum-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .4s ease}
+.sum-split{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sum-split div{background:rgba(255,255,255,.78);border-radius:10px;padding:6px 9px}
+.sum-split span{display:block;font-size:9.5px;color:#5d8a70;font-weight:700}
+.sum-split b{font-size:12.5px;font-weight:700;color:var(--green-ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sum-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+.sum-row:last-child{border-bottom:0}
+.sum-row .k{width:52px;flex:none;font-size:10px;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.sum-row .v{flex:1;min-width:0;font-variant-numeric:tabular-nums;letter-spacing:-.01em;word-break:keep-all}
+.sum-row .v em{font-style:normal;color:var(--muted);font-size:11px}
+.sum-row .t{flex:none;font-size:11px;font-weight:700;color:#4b7d5f;font-variant-numeric:tabular-nums}
+.sum-list li{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;line-height:1.4}
+.sum-list li:last-child{border-bottom:0}
+.sum-list .mk{width:16px;flex:none;text-align:center;font-size:11px;line-height:1.5;color:var(--green)}
+.sum-list li.off{color:var(--muted)}
+.sum-list li.off .mk{color:#c3ced3}
+.sum-list .nm{margin-left:auto;flex:none;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sum-empty{font-size:12px;color:var(--muted);padding:8px 0}
+.sum-pct{font-weight:800;color:var(--green-deep)}
 
 /* ---------- lists ---------- */
 .bar{height:6px;border-radius:99px;background:var(--line-soft);overflow:hidden;margin:10px 0 4px}
@@ -279,6 +342,12 @@ li.editing .t-go{display:none}
 .memo-sum div{background:#f6f9fa;border-radius:12px;padding:9px 11px}
 .memo-sum span{display:block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.02em}
 .memo-sum b{font-size:15px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.memo-times{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0 2px}
+.memo-times label{display:block;min-width:0}
+.memo-times span{display:block;font-size:9.5px;color:var(--muted);font-weight:700;letter-spacing:.02em;margin-bottom:2px}
+.memo-inp{display:block;width:100%;min-width:0;border:0;background:#fff;border:1px solid var(--line-soft);border-radius:8px;height:28px;padding:0 5px;font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none;outline:none;text-align:center}
+.memo-inp:focus{box-shadow:inset 0 0 0 1.5px var(--green-bright);border-color:transparent}
+.memo-inp.empty{color:#c3ced3;font-weight:600}
 .memo-sum .wake-cell{cursor:pointer}
 .sec-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:16px 0 2px;display:flex;align-items:center;justify-content:space-between}
 .sec-title em{font-style:normal;font-weight:600;color:var(--teal);letter-spacing:0}
@@ -391,7 +460,7 @@ li.editing .t-go{display:none}
   .layout{max-width:880px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
   .topbar-in{max-width:880px;padding:0 24px 8px}
   .seg-wrap{padding:0 24px 12px}
-  .seg{max-width:430px;grid-template-columns:repeat(3,1fr)}
+  .seg{max-width:430px;grid-template-columns:repeat(4,1fr)}
   #tabMemo{display:none}
   .wrap{max-width:none;padding:0}
   #memoPanel{padding:0;display:block}
@@ -455,6 +524,7 @@ li.editing .bell-btn{display:none}
       <button role="tab" id="tabRoutine" aria-selected="false" aria-controls="viewRoutine">루틴</button>
       <button role="tab" id="tabGoals" aria-selected="false" aria-controls="viewGoals">목표</button>
       <button role="tab" id="tabMemo" aria-selected="false" aria-controls="memoPanel">기록</button>
+      <button role="tab" id="tabSummary" aria-selected="false" aria-controls="viewSummary">요약</button>
     </div>
   </div>
 </header>
@@ -476,14 +546,30 @@ li.editing .bell-btn{display:none}
       브라우저 저장소를 쓸 수 없는 상태예요. 홈 화면에 추가하거나 http 주소로 열면 기록이 더 안전하게 남습니다.
     </div>
 
-    <div class="card wake-card">
-      <div>
-        <div class="wake-label">오늘 기상</div>
-        <div class="wake-time empty" id="wakeTime">--:--</div>
+    <div class="card day-card" id="dayCard">
+      <div class="day-row">
+        <span class="day-lbl">오늘 기상</span>
+        <input class="day-inp empty" id="wakeIn" type="time" value="" aria-label="오늘 기상 시간">
+        <button class="day-now" id="wakeNow" aria-label="지금 기상으로 기록">지금</button>
       </div>
-      <div class="wake-btns">
-        <button class="wake-now" id="wakeNow">지금 기상</button>
-        <button class="wake-edit" id="wakeEdit">수정</button>
+      <div class="day-row">
+        <span class="day-lbl">출근</span>
+        <input class="day-inp empty" id="inIn" type="time" value="" aria-label="출근 시간">
+        <button class="day-now" id="inNow" aria-label="지금 출근으로 기록">지금</button>
+      </div>
+      <div class="day-row">
+        <span class="day-lbl">귀가</span>
+        <input class="day-inp empty" id="outIn" type="time" value="" aria-label="귀가 시간">
+        <button class="day-now" id="outNow" aria-label="지금 귀가로 기록">지금</button>
+      </div>
+      <div class="day-row">
+        <span class="day-lbl">취침</span>
+        <input class="day-inp empty" id="bedIn" type="time" value="" aria-label="취침 시간">
+        <button class="day-now" id="bedNow" aria-label="지금 취침으로 기록">지금</button>
+      </div>
+      <div class="day-foot" id="dayFoot">
+        눈 뜬 시간 <b id="awakeVal">–</b>
+        <span id="awakeWork">업무 –</span>
       </div>
     </div>
 
@@ -491,6 +577,14 @@ li.editing .bell-btn{display:none}
       <div class="mode" role="tablist" aria-label="타이머 종류">
         <button role="tab" id="modeDown" aria-selected="true">카운트다운</button>
         <button role="tab" id="modeUp" aria-selected="false">스톱워치</button>
+      </div>
+      <div class="track-row">
+        <span class="track-lbl">분류</span>
+        <div class="track-chips" id="trackChips" role="group" aria-label="타이머 시간 분류">
+          <button type="button" data-track="work" class="on" aria-pressed="true">업무</button>
+          <button type="button" data-track="personal" aria-pressed="false">개인</button>
+          <button type="button" data-track="idle" aria-pressed="false">멍때리기</button>
+        </div>
       </div>
       <button class="focus-line" id="focusLine" aria-label="지금 하는 작업 선택">
         <span class="dot"></span><span id="focusLineText">지금 하는 작업을 골라두세요</span>
@@ -541,6 +635,71 @@ li.editing .bell-btn{display:none}
         </button>
       </div>
       <button class="save-rec" id="saveRecordBtn" hidden>이 시간 기록으로 저장</button>
+    </div>
+
+    <div class="card" id="timeCard">
+      <div class="card-head">
+        <div>
+          <div class="card-title">오늘 시간</div>
+          <div class="card-sub" id="timeSubLbl">업무로 모으는 중</div>
+        </div>
+        <button class="link-btn" id="timeReset">초기화</button>
+      </div>
+      <div class="track-sum" id="trackSum">
+        <div data-tsum="work"><span>업무</span><b>–</b></div>
+        <div data-tsum="personal"><span>개인</span><b>–</b></div>
+        <div data-tsum="idle"><span>멍때리기</span><b>–</b></div>
+      </div>
+      <div class="quick-add" id="quickAdd">
+        <button type="button" data-add="15">+15분</button>
+        <button type="button" data-add="30">+30분</button>
+        <button type="button" data-add="60">+1시간</button>
+      </div>
+      <div class="custom">
+        <label class="custom-field">
+          <input id="trackMin" type="number" inputmode="numeric" min="1" max="720" step="1" placeholder="직접 입력" aria-label="직접 분 입력">
+          <span>분</span>
+        </label>
+        <button id="trackMinAdd">추가</button>
+      </div>
+    </div>
+
+    <div class="card" id="careCard">
+      <div class="card-head">
+        <div>
+          <div class="card-title">오늘 컨디션 · 케어</div>
+          <div class="card-sub">하루 한 번 눌러두면 요약·통계에 쌓여요</div>
+        </div>
+      </div>
+      <div class="care-line">
+        <span class="care-lbl">아침 일어나기</span>
+        <div class="seg-mini" id="easeBtns" role="group" aria-label="아침에 일어나기 난이도">
+          <button type="button" data-ease="easy">쉬움</button>
+          <button type="button" data-ease="normal">보통</button>
+          <button type="button" data-ease="hard">힘듦</button>
+        </div>
+      </div>
+      <div class="care-line">
+        <span class="care-lbl">ADHD 약</span>
+        <div class="seg-mini" id="medBtns" role="group" aria-label="ADHD 약 복용">
+          <button type="button" data-care="med" data-val="1">먹음</button>
+          <button type="button" data-care="med" data-val="0">안 먹음</button>
+        </div>
+      </div>
+      <div class="care-line">
+        <span class="care-lbl">인헤일러</span>
+        <div class="seg-mini" id="inhalerBtns" role="group" aria-label="인헤일러 사용">
+          <button type="button" data-care="inhaler" data-val="1">사용</button>
+          <button type="button" data-care="inhaler" data-val="0">안 함</button>
+        </div>
+      </div>
+      <div class="care-line">
+        <span class="care-lbl">롤온</span>
+        <div class="seg-mini" id="rollonBtns" role="group" aria-label="롤온 사용">
+          <button type="button" data-care="rollon" data-val="1">사용</button>
+          <button type="button" data-care="rollon" data-val="0">안 함</button>
+        </div>
+      </div>
     </div>
 
     <div class="card" id="todayCard">
@@ -618,6 +777,21 @@ li.editing .bell-btn{display:none}
     <p class="note">목표를 루틴 항목에 연결하면 체크와 집중 시간이 목표별로 자동 집계됩니다.</p>
   </section>
 
+  <!-- ================= SUMMARY ================= -->
+  <section id="viewSummary" role="tabpanel" aria-labelledby="tabSummary" hidden>
+    <div class="card" id="sumCard">
+      <div class="card-head">
+        <div>
+          <div class="card-title">하루 마무리</div>
+          <div class="card-sub" id="sumDate">—</div>
+        </div>
+        <button class="edit-toggle" id="sumGotoTimer">오늘 기록</button>
+      </div>
+      <div id="sumBody"></div>
+    </div>
+    <p class="note">눈 뜬 시간은 기상~취침으로, 취침 전이면 기상~지금으로 계산해요.<br>JSON·CSV 백업에도 취침 시간과 눈 뜬 시간이 함께 담깁니다.</p>
+  </section>
+
 </main>
 
 <!-- ================= MEMO / STATS ================= -->
@@ -643,7 +817,13 @@ li.editing .bell-btn{display:none}
       <div class="memo-sum">
         <div><span>집중</span><b id="memoFocusTotal">–</b></div>
         <div><span>루틴</span><b id="memoRoutine">0 / 0</b></div>
-        <div class="wake-cell" id="memoWakeCell"><span>기상</span><b id="memoWake">–</b></div>
+        <div><span>눈 뜬 시간</span><b id="memoAwake">–</b></div>
+      </div>
+      <div class="memo-times" id="memoTimes">
+        <label><span>기상</span><input class="memo-inp empty" type="time" data-f="wake" aria-label="기상 시간"></label>
+        <label><span>출근</span><input class="memo-inp empty" type="time" data-f="commuteIn" aria-label="출근 시간"></label>
+        <label><span>귀가</span><input class="memo-inp empty" type="time" data-f="commuteOut" aria-label="귀가 시간"></label>
+        <label><span>취침</span><input class="memo-inp empty" type="time" data-f="bed" aria-label="취침 시간"></label>
       </div>
 
       <div class="sec-title">집중 기록 <em id="memoFocusCount"></em></div>
@@ -669,6 +849,23 @@ li.editing .bell-btn{display:none}
         <div class="stat"><span>연속 완주</span><b id="statStreak">–</b></div>
         <div class="stat"><span>기록한 날</span><b id="statDays">–</b></div>
       </div>
+
+      <div class="sec-title">출퇴근 · 눈 뜬 시간</div>
+      <div class="stat-grid">
+        <div class="stat"><span>평균 출근</span><b id="statIn">–</b></div>
+        <div class="stat"><span>평균 귀가</span><b id="statOut">–</b></div>
+        <div class="stat"><span>눈 뜬 시간 일평균</span><b id="statAwake">–</b></div>
+        <div class="stat"><span>업무 비율</span><b id="statWorkPct">–</b></div>
+      </div>
+
+      <div class="sec-title">업무 · 개인 · 멍때리기</div>
+      <div id="trackBars"></div>
+
+      <div class="sec-title">기상 난이도</div>
+      <div id="easeBars"></div>
+
+      <div class="sec-title">케어 체크율</div>
+      <div id="careBars"></div>
 
       <div class="sec-title">카테고리 완료</div>
       <div id="catBars"></div>
@@ -717,6 +914,9 @@ var DAYS = [
   { key:"sun", label:"일", name:"일요일", theme:"완전 휴식" }
 ];
 var CATS = { habit:{label:"습관"}, work:{label:"업무"}, hobby:{label:"취미"} };
+var TRACKS = { work:{label:"업무"}, personal:{label:"개인"}, idle:{label:"멍때리기"} };
+var EASE_LABEL = { easy:"쉬움", normal:"보통", hard:"힘듦" };
+var CARE_LABEL = { med:{on:"먹음", off:"안 먹음", name:"ADHD 약"}, inhaler:{on:"사용", off:"안 함", name:"인헤일러"}, rollon:{on:"사용", off:"안 함", name:"롤온"} };
 var TERMS = { month:"이번 달", year:"1년", long:"장기" };
 var TERM_CLS = { month:"term-month", year:"term-year", long:"term-long" };
 
@@ -850,7 +1050,7 @@ var GROUP_LABEL = { morning:"모닝 루틴", day:"낮", evening:"저녁", all:"�
    ========================================================= */
 function freshState(){
   return { v:2, goals: defaultGoals(), common: defaultCommon(), tasks: defaultDays(), todos:{},
-           checks:{}, log:{}, records:[], focusId:null, preset:25 };
+           checks:{}, log:{}, records:[], focusId:null, preset:25, catTag:"work" };
 }
 function normTask(t){
   if(!t || typeof t.id !== "string" || typeof t.text !== "string") return null;
@@ -894,6 +1094,7 @@ function normalizeState(p){
   if(Array.isArray(p.records)) s.records = p.records.slice(0, 60);
   if(typeof p.focusId === "string") s.focusId = p.focusId;
   if(typeof p.preset === "number" && p.preset >= 1 && p.preset <= 180) s.preset = p.preset;
+  if(TRACKS[p.catTag]) s.catTag = p.catTag;
   return s;
 }
 function readRawState(){
@@ -1409,6 +1610,26 @@ function unlockScreen(){ try{ if(wakeLock){ wakeLock.release(); wakeLock = null;
 /* =========================================================
    집중 시간 적립
    ========================================================= */
+function trackTag(){ return TRACKS[state.catTag] ? state.catTag : "work"; }
+function catMsOf(dk, k){
+  var L = state.log[dk];
+  if(!L || !L.catMs || typeof L.catMs !== "object") return 0;
+  var v = L.catMs[k];
+  return (typeof v === "number" && v > 0) ? v : 0;
+}
+function catTotalMs(dk){
+  var t = 0;
+  Object.keys(TRACKS).forEach(function(k){ t += catMsOf(dk, k); });
+  return t;
+}
+function addCatMs(dk, k, ms){
+  if(!TRACKS[k] || !(ms > 0)) return 0;
+  var L = logOf(dk);
+  if(!L.catMs || typeof L.catMs !== "object") L.catMs = {};
+  L.catMs[k] = Math.max(0, Math.round((L.catMs[k] || 0) + ms));
+  save();
+  return ms;
+}
 function addFocus(ms){
   if(!state.focusId || ms < 1000) return 0;
   var t = findTask(state.focusId);
@@ -1525,6 +1746,7 @@ function creditSegment(){
     if(cap > 0) ms = Math.min(ms, cap);
   }
   T.segStart = 0;
+  if(ms >= 3000) addCatMs(dateKey(new Date()), trackTag(), ms);
   return addFocus(ms);
 }
 function clearLoop(){ if(T.loop){ clearInterval(T.loop); T.loop = null; } }
@@ -1546,14 +1768,14 @@ function pauseTimer(){
   if(T.mode === "down") T.remaining = Math.max(0, T.endAt - Date.now());
   else T.elapsed += Date.now() - T.swStart;
   T.status = "paused";
-  clearLoop(); unlockScreen(); renderTimer(); renderToday(); renderTasks(); renderMemo(); renderStats();
+  clearLoop(); unlockScreen(); renderTimer(); renderToday(); renderTasks(); renderMemo(); renderStats(); renderTrack(); renderWake();
 }
 function resetTimer(){
   creditSegment();
   T.status = "idle";
   if(T.mode === "down"){ T.remaining = T.duration; T.endAt = 0; }
   else { T.elapsed = 0; T.swStart = 0; }
-  clearLoop(); unlockScreen(); renderTimer(); renderToday(); renderTasks(); renderMemo(); renderStats();
+  clearLoop(); unlockScreen(); renderTimer(); renderToday(); renderTasks(); renderMemo(); renderStats(); renderTrack(); renderWake();
 }
 function completeTimer(){
   creditSegment();
@@ -1564,7 +1786,7 @@ function completeTimer(){
   toast(mins + "분 집중 완료",
     f ? "‘" + f.text + "’에 " + mins + "분이 쌓였어요. 잠깐 어깨 펴고 오세요."
       : "잠깐 스트레칭하고 다음 항목으로 넘어가세요.", "⏰");
-  renderTimer(); renderToday(); renderTasks(); renderMemo(); renderStats();
+  renderTimer(); renderToday(); renderTasks(); renderMemo(); renderStats(); renderTrack(); renderWake(); renderSummary();
 }
 function tick(){
   if(T.mode === "down" && T.status === "running"){
@@ -1637,52 +1859,213 @@ function renderFocusLine(){
 }
 
 /* =========================================================
-   기상 시간
+   하루 리듬: 기상 · 출근 · 귀가 · 취침 (화면에서 바로 입력)
    ========================================================= */
-function getWake(dk){ var L = state.log[dk]; return (L && typeof L.wake === "string") ? L.wake : ""; }
-function setWake(dk, v){
+var TIME_FIELDS = {
+  wake:       { inp:"wakeIn", now:"wakeNow", label:"기상", icon:"☀️" },
+  commuteIn:  { inp:"inIn",   now:"inNow",   label:"출근", icon:"👟" },
+  commuteOut: { inp:"outIn",  now:"outNow",  label:"귀가", icon:"🏠" },
+  bed:        { inp:"bedIn",  now:"bedNow",  label:"취침", icon:"🛌" }
+};
+function getTime(dk, f){
+  var L = state.log[dk];
+  var v = L ? L[f] : "";
+  return (typeof v === "string" && /^\d{1,2}:\d{2}$/.test(v)) ? v : "";
+}
+function hhmmMin(v){
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(v == null ? "" : v));
+  if(!m) return null;
+  var h = Number(m[1]), mi = Number(m[2]);
+  if(h > 23 || mi > 59) return null;
+  return h * 60 + mi;
+}
+function setVal(el, v){
+  if(!el) return;
+  if(el.value !== (v || "")) el.value = v || "";
+  el.classList.toggle("empty", !v);
+}
+function setInpVal(id, v){ setVal(document.getElementById(id), v); }
+function setTime(dk, f, v){
+  if(!TIME_FIELDS[f]) return;
   var L = logOf(dk);
-  if(v) L.wake = v; else delete L.wake;
-  save(); renderWake(); renderMemo(); renderStats();
+  v = String(v == null ? "" : v).trim();
+  if(v && hhmmMin(v) == null) v = "";
+  if(v) L[f] = v; else delete L[f];
+  save();
+  refreshDayViews();
 }
-function renderWake(){
-  var el = document.getElementById("wakeTime");
-  var w = getWake(TODAY_KEY);
-  el.textContent = w || "--:--";
-  el.classList.toggle("empty", !w);
-}
-document.getElementById("wakeNow").addEventListener("click", function(){
-  var t = nowHHMM();
-  setWake(TODAY_KEY, t);
-  toast("기상 " + t + " 기록", "오늘도 잘 시작했어요.", "☀️");
-});
-document.getElementById("wakeEdit").addEventListener("click", function(){ openWakeSheet(TODAY_KEY); });
+function getWake(dk){ return getTime(dk, "wake"); }
+function setWake(dk, v){ setTime(dk, "wake", v); }
 
-function openWakeSheet(dk){
-  var cur = getWake(dk);
-  var d = parseKey(dk);
-  var label = (d.getMonth()+1) + "월 " + d.getDate() + "일 " + DAYS[dayIdxOf(d)].name;
-  openSheet(
-    '<h2>기상 시간 · ' + label + '</h2>' +
-    '<div class="field"><label for="wakeInput">일어난 시간</label>' +
-      '<input id="wakeInput" type="time" value="' + esc(cur || nowHHMM()) + '"></div>' +
-    '<div class="s-wrap">' +
-      (cur ? '<button class="s-del" data-wake="clear">삭제</button>' : '') +
-      '<button class="s-save" data-wake="save">저장</button>' +
-    '</div>'
-  );
-  setTimeout(function(){ var f = document.getElementById("wakeInput"); if(f) f.focus(); }, 240);
-  sheetEl.addEventListener("click", function(e){
-    var b = e.target.closest("[data-wake]");
-    if(!b) return;
-    if(b.dataset.wake === "clear"){ setWake(dk, ""); closeSheet(); return; }
-    var f = document.getElementById("wakeInput");
-    var v = f ? f.value : "";
-    if(!v) return;
-    setWake(dk, v);
-    closeSheet();
+/* 기상~취침 사이(취침 전이면 기상~지금) 눈 뜬 시간 */
+function awakeMs(dk){
+  var w = hhmmMin(getTime(dk, "wake"));
+  if(w == null) return 0;
+  var end = null;
+  var bed = hhmmMin(getTime(dk, "bed"));
+  if(bed != null){ end = bed; if(end <= w) end += 1440; }
+  else if(dk === TODAY_KEY){
+    var n = new Date();
+    end = n.getHours() * 60 + n.getMinutes();
+    if(end < w) end += 1440;
+  }
+  if(end == null) return 0;
+  return Math.max(0, end - w) * 60000;
+}
+function awakeLabel(dk){ var ms = awakeMs(dk); return ms ? minsLabel(ms) : ""; }
+function workShare(dk){
+  var aw = awakeMs(dk), wk = catMsOf(dk, "work");
+  if(!aw || !wk) return null;
+  return Math.round(wk / aw * 100);
+}
+
+/* ---------- 컨디션 · 케어 ---------- */
+function easeOf(dk){ var L = state.log[dk]; return (L && EASE_LABEL[L.wakeEase]) ? L.wakeEase : ""; }
+function careOf(dk, k){ var L = state.log[dk]; return (L && typeof L[k] === "boolean") ? L[k] : null; }
+function setEase(v){
+  var L = logOf(TODAY_KEY);
+  if(v && EASE_LABEL[v]) L.wakeEase = v; else delete L.wakeEase;
+  save(); renderCare(); renderSummary(); renderStats();
+}
+function setCare(k, v){
+  if(!CARE_LABEL[k]) return;
+  var L = logOf(TODAY_KEY);
+  if(v === null || v === undefined) delete L[k];
+  else L[k] = (v === true || v === 1 || v === "1");
+  save(); renderCare(); renderSummary(); renderStats();
+}
+function renderCare(){
+  var e = easeOf(TODAY_KEY);
+  Array.prototype.forEach.call(document.querySelectorAll("#easeBtns button"), function(b){
+    var on = b.dataset.ease === e;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  Object.keys(CARE_LABEL).forEach(function(k){
+    var v = careOf(TODAY_KEY, k);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-care="' + k + '"]'), function(b){
+      var on = (v !== null) && ((b.dataset.val === "1") === v);
+      b.classList.toggle("on", on);
+      b.classList.toggle("ok", on && v === true);
+      b.classList.toggle("no", on && v === false);
+      b.setAttribute("aria-pressed", String(on));
+    });
   });
 }
+
+function renderWake(){
+  Object.keys(TIME_FIELDS).forEach(function(f){
+    setInpVal(TIME_FIELDS[f].inp, getTime(TODAY_KEY, f));
+  });
+  var aw = awakeMs(TODAY_KEY);
+  var aEl = document.getElementById("awakeVal");
+  if(aEl) aEl.textContent = aw ? minsLabel(aw) : "–";
+  var wEl = document.getElementById("awakeWork");
+  if(wEl){
+    var wk = catMsOf(TODAY_KEY, "work");
+    var pct = workShare(TODAY_KEY);
+    wEl.textContent = "업무 " + (wk ? minsLabel(wk) : "–") + (pct != null ? " · " + pct + "%" : "");
+  }
+}
+function refreshDayViews(){
+  renderWake(); renderTrack(); renderCare(); renderSummary(); renderMemo(); renderStats();
+}
+
+/* 오늘 시간(업무 · 개인 · 멍때리기) */
+function renderTrack(){
+  var tag = trackTag();
+  Array.prototype.forEach.call(document.querySelectorAll("#trackChips button"), function(b){
+    var on = b.dataset.track === tag;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  Object.keys(TRACKS).forEach(function(k){
+    var cell = document.querySelector('[data-tsum="' + k + '"]');
+    if(!cell) return;
+    var b = cell.querySelector("b");
+    var ms = catMsOf(TODAY_KEY, k);
+    if(b) b.textContent = ms ? minsLabel(ms) : "–";
+    cell.classList.toggle("on", k === tag);
+  });
+  var lbl = document.getElementById("timeSubLbl");
+  if(lbl) lbl.textContent = TRACKS[tag].label + "에 쌓는 중 · 타이머를 멈추면 자동으로 더해져요";
+}
+function setTrack(k){
+  if(!TRACKS[k] || trackTag() === k) return;
+  creditSegment();
+  state.catTag = k;
+  if(T.status === "running") T.segStart = Date.now();
+  save(); renderTimer(); renderTrack();
+  toast(TRACKS[k].label + "로 전환", "지금부터 타이머 시간이 " + TRACKS[k].label + "에 쌓여요.", "🏷️");
+}
+function quickAddTrack(min){
+  var tag = trackTag();
+  min = Math.round(Number(min));
+  if(!(min > 0)) return;
+  addCatMs(TODAY_KEY, tag, min * 60000);
+  refreshDayViews();
+  toast(TRACKS[tag].label + " +" + (min % 60 === 0 && min >= 60 ? (min / 60) + "시간" : min + "분"),
+    "오늘 " + TRACKS[tag].label + " " + minsLabel(catMsOf(TODAY_KEY, tag)), "➕");
+}
+
+document.getElementById("dayCard").addEventListener("change", function(e){
+  var inp = e.target.closest("input[type=time]");
+  if(!inp) return;
+  var f = null;
+  Object.keys(TIME_FIELDS).forEach(function(k){ if(TIME_FIELDS[k].inp === inp.id) f = k; });
+  if(!f) return;
+  setTime(TODAY_KEY, f, inp.value);
+  if(inp.value) toast(TIME_FIELDS[f].label + " " + inp.value + " 기록", "", TIME_FIELDS[f].icon);
+});
+Object.keys(TIME_FIELDS).forEach(function(f){
+  var btn = document.getElementById(TIME_FIELDS[f].now);
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    var t = nowHHMM();
+    setTime(TODAY_KEY, f, t);
+    toast(TIME_FIELDS[f].label + " " + t + " 기록", "", TIME_FIELDS[f].icon);
+  });
+});
+document.getElementById("careCard").addEventListener("click", function(e){
+  var eb = e.target.closest("[data-ease]");
+  if(eb){ setEase(easeOf(TODAY_KEY) === eb.dataset.ease ? "" : eb.dataset.ease); return; }
+  var cb = e.target.closest("[data-care]");
+  if(!cb) return;
+  var k = cb.dataset.care, cur = careOf(TODAY_KEY, k), want = cb.dataset.val === "1";
+  setCare(k, cur === want ? null : want);
+});
+document.getElementById("trackChips").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-track]");
+  if(!b) return;
+  setTrack(b.dataset.track);
+});
+document.getElementById("quickAdd").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-add]");
+  if(!b) return;
+  quickAddTrack(Number(b.dataset.add));
+});
+document.getElementById("trackMinAdd").addEventListener("click", function(){
+  var inp = document.getElementById("trackMin");
+  var v = parseInt(inp.value, 10);
+  if(!v || v < 1 || v > 720){
+    inp.focus(); inp.style.color = "var(--danger)";
+    setTimeout(function(){ inp.style.color = ""; }, 1100);
+    return;
+  }
+  inp.value = ""; inp.blur(); quickAddTrack(v);
+});
+document.getElementById("trackMin").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); document.getElementById("trackMinAdd").click(); }
+});
+document.getElementById("timeReset").addEventListener("click", function(){
+  var tot = catTotalMs(TODAY_KEY);
+  if(!tot){ toast("오늘 쌓인 시간이 없어요", "", "ℹ️"); return; }
+  if(!window.confirm("오늘 업무·개인·멍때리기 시간을 모두 0으로 되돌릴까요?\n오늘 합계 " + minsLabel(tot) + "이 빠집니다.")) return;
+  var L = logOf(TODAY_KEY);
+  delete L.catMs;
+  save(); refreshDayViews();
+  toast("오늘 시간을 초기화했어요", "", "🧹");
+});
 
 /* =========================================================
    타이머 화면: 오늘 남은 일
@@ -2296,8 +2679,23 @@ function dayStat(d){
     var t = findTask(id);
     if(t && t.goalId) gfocus[t.goalId] = (gfocus[t.goalId] || 0) + ms;
   });
+  var cm = (L.catMs && typeof L.catMs === "object") ? L.catMs : {};
+  var num = function(v){ return (typeof v === "number" && v > 0) ? v : 0; };
+  var catMs = { work:num(cm.work), personal:num(cm.personal), idle:num(cm.idle) };
+  var catAll = catMs.work + catMs.personal + catMs.idle;
+  var cin = hhmmMin(L.commuteIn), cout = hhmmMin(L.commuteOut);
+  if(cin != null && cout != null && cout < cin) cout += 1440;
+  var med = (typeof L.med === "boolean") ? L.med : null;
+  var inhaler = (typeof L.inhaler === "boolean") ? L.inhaler : null;
+  var rollon = (typeof L.rollon === "boolean") ? L.rollon : null;
+  var ease = EASE_LABEL[L.wakeEase] ? L.wakeEase : "";
+  var awake = awakeMs(dk);
+  var recorded = !!(done || focusMs || L.wake || (L.notes && L.notes.length) || cin != null || cout != null ||
+    L.bed || ease || med !== null || inhaler !== null || rollon !== null || catAll);
   return { dk:dk, date:new Date(d.getTime()), total:items.length, done:done, per:per, goal:goal,
            focusMs:focusMs, gfocus:gfocus, wake:L.wake || "", notes:(L.notes || []).length,
+           catMs:catMs, catAll:catAll, awake:awake, ease:ease, cin:cin, cout:cout, bed:L.bed || "",
+           med:med, inhaler:inhaler, rollon:rollon, recorded:recorded,
            complete: items.length > 0 && done === items.length };
 }
 function rangeStart(range){
@@ -2309,14 +2707,17 @@ function rangeStart(range){
 }
 function rangeStats(range){
   var start = rangeStart(range);
-  var res = { focusMs:0, per:{habit:0, work:0, hobby:0}, goals:{}, days:0, wakeSum:0, wakeN:0, totalDone:0, list:[] };
+  var res = { focusMs:0, per:{habit:0, work:0, hobby:0}, goals:{}, days:0, wakeSum:0, wakeN:0, totalDone:0, list:[],
+    awakeMs:0, awakeN:0, inSum:0, inN:0, outSum:0, outN:0,
+    cat:{ work:0, personal:0, idle:0 }, catDays:0,
+    ease:{ easy:0, normal:0, hard:0 },
+    care:{ med:{y:0,n:0}, inhaler:{y:0,n:0}, rollon:{y:0,n:0} } };
   var d = new Date(start.getFullYear(), start.getMonth(), start.getDate());
   var guard = 0;
   while(d <= TODAY && guard < 4000){
     guard++;
     var st = dayStat(d);
-    var hasRecord = !!(st.done || st.focusMs || st.wake || st.notes);
-    if(hasRecord) res.days++;
+    if(st.recorded) res.days++;
     res.focusMs += st.focusMs;
     res.per.habit += st.per.habit; res.per.work += st.per.work; res.per.hobby += st.per.hobby;
     res.totalDone += st.done;
@@ -2326,6 +2727,16 @@ function rangeStats(range){
       var p = st.wake.split(":");
       res.wakeSum += Number(p[0]) * 60 + Number(p[1]); res.wakeN++;
     }
+    if(st.awake){ res.awakeMs += st.awake; res.awakeN++; }
+    if(st.cin != null){ res.inSum += st.cin; res.inN++; }
+    if(st.cout != null){ res.outSum += st.cout; res.outN++; }
+    res.cat.work += st.catMs.work; res.cat.personal += st.catMs.personal; res.cat.idle += st.catMs.idle;
+    if(st.catAll) res.catDays++;
+    if(st.ease) res.ease[st.ease] = (res.ease[st.ease] || 0) + 1;
+    ["med", "inhaler", "rollon"].forEach(function(k){
+      if(st[k] === true) res.care[k].y++;
+      else if(st[k] === false) res.care[k].n++;
+    });
     res.list.push(st);
     d.setDate(d.getDate() + 1);
   }
@@ -2353,6 +2764,38 @@ function renderStats(){
   document.getElementById("statStreak").textContent = streak ? streak + "일" : "–";
   document.getElementById("statDays").textContent = r.days + "일";
 
+  document.getElementById("statIn").textContent = avgClock(r.inSum, r.inN);
+  document.getElementById("statOut").textContent = avgClock(r.outSum, r.outN);
+  document.getElementById("statAwake").textContent = r.awakeN ? minsLabel(Math.round(r.awakeMs / r.awakeN)) : "–";
+  var wpct = r.awakeMs ? Math.round(r.cat.work / r.awakeMs * 100) : null;
+  document.getElementById("statWorkPct").textContent = (wpct != null && r.cat.work) ? wpct + "%" : "–";
+
+  var maxCat = Math.max(1, r.cat.work, r.cat.personal, r.cat.idle);
+  document.getElementById("trackBars").innerHTML = ["work","personal","idle"].map(function(k){
+    var ms = r.cat[k];
+    var avg = r.catDays ? Math.round(ms / r.catDays) : 0;
+    return '<div class="catbar"><div class="cb-top"><span>' + TRACKS[k].label + '</span><em>' +
+      (ms ? minsLabel(ms) + ' · 일평균 ' + minsLabel(avg) : '기록 없음') + '</em></div>' +
+      '<div class="cb-track"><i class="' + (k === "work" ? "work" : (k === "personal" ? "habit" : "hobby")) +
+      '" style="width:' + Math.round(ms / maxCat * 100) + '%"></i></div></div>';
+  }).join("");
+
+  var eTot = r.ease.easy + r.ease.normal + r.ease.hard;
+  document.getElementById("easeBars").innerHTML = eTot ? ["easy","normal","hard"].map(function(k){
+    var c = r.ease[k] || 0;
+    var pct = Math.round(c / eTot * 100);
+    return '<div class="catbar"><div class="cb-top"><span>' + EASE_LABEL[k] + '</span><em>' + c + '일 · ' + pct + '%</em></div>' +
+      '<div class="cb-track"><i class="goal" style="width:' + pct + '%"></i></div></div>';
+  }).join("") : '<div class="empty-note">아침 난이도를 기록하면 여기에 나눠 보여줘요.</div>';
+
+  document.getElementById("careBars").innerHTML = Object.keys(CARE_LABEL).map(function(k){
+    var y = r.care[k].y, n = r.care[k].n, tot = y + n;
+    var pct = tot ? Math.round(y / tot * 100) : 0;
+    return '<div class="catbar"><div class="cb-top"><span>' + CARE_LABEL[k].name + '</span><em>' +
+      (tot ? y + '/' + tot + '일 · ' + pct + '%' : '기록 없음') + '</em></div>' +
+      '<div class="cb-track"><i class="goal" style="width:' + pct + '%"></i></div></div>';
+  }).join("");
+
   var total = r.per.habit + r.per.work + r.per.hobby;
   document.getElementById("catBars").innerHTML = ["habit","work","hobby"].map(function(k){
     var c = r.per[k];
@@ -2374,7 +2817,7 @@ function renderStats(){
     }).join("");
   }
 
-  var hist = r.list.filter(function(st){ return st.done || st.focusMs || st.wake || st.notes; }).slice(0, 20);
+  var hist = r.list.filter(function(st){ return st.recorded; }).slice(0, 20);
   var hbox = document.getElementById("histList");
   if(!hist.length){ hbox.innerHTML = '<li class="empty-note">아직 기록이 없습니다. 오늘부터 쌓아보세요.</li>'; }
   else{
@@ -2382,12 +2825,97 @@ function renderStats(){
       var d = st.date;
       return '<li data-date="' + st.dk + '"><span class="hd">' + (d.getMonth()+1) + "/" + d.getDate() + ' ' + DAYS[dayIdxOf(d)].label + '</span>' +
         '<span class="hm">' + esc((st.wake ? "기상 " + st.wake + " · " : "") +
+          (st.catMs.work ? "업무 " + minsLabel(st.catMs.work) + " · " : "") +
           "습" + st.per.habit + " 업" + st.per.work + " 취" + st.per.hobby + " · " + st.done + "/" + st.total +
           (st.notes ? " · 메모 " + st.notes : "")) + '</span>' +
         '<span class="hf">' + (st.focusMs ? minsLabel(st.focusMs) : "") + '</span></li>';
     }).join("");
   }
 }
+function avgClock(sum, n){
+  if(!n) return "–";
+  var avg = Math.round(sum / n) % 1440;
+  if(avg < 0) avg += 1440;
+  return pad(Math.floor(avg / 60)) + ":" + pad(avg % 60);
+}
+function sumRow(k, v, t){
+  return '<div class="sum-row"><span class="k">' + k + '</span><span class="v">' + v + '</span>' +
+    (t ? '<span class="t">' + t + '</span>' : '') + '</div>';
+}
+
+/* =========================================================
+   하루 마무리 요약
+   ========================================================= */
+function renderSummary(){
+  var box = document.getElementById("sumBody");
+  if(!box) return;
+  var w = getTime(TODAY_KEY, "wake"), bed = getTime(TODAY_KEY, "bed");
+  var cin = getTime(TODAY_KEY, "commuteIn"), cout = getTime(TODAY_KEY, "commuteOut");
+  var dl = document.getElementById("sumDate");
+  var d = new Date();
+  if(dl) dl.textContent = (d.getMonth()+1) + "월 " + d.getDate() + "일 " + DAYS[TODAY_IDX].name +
+    (bed ? " · 취침까지 기록됨" : " · 취침 전");
+
+  var aw = awakeMs(TODAY_KEY);
+  var wk = catMsOf(TODAY_KEY, "work"), pe = catMsOf(TODAY_KEY, "personal"), idle = catMsOf(TODAY_KEY, "idle");
+  var pct = workShare(TODAY_KEY);
+  var ease = easeOf(TODAY_KEY);
+
+  var html = '<div class="sum-hero">' +
+    '<div class="sum-kicker">오늘 눈 뜬 시간</div>' +
+    '<div class="sum-awake">' + (aw ? minsLabel(aw) : "–") +
+      (aw ? "" : '<small>기상 시간을 먼저 넣어주세요</small>') + '</div>' +
+    '<div class="sum-sub">' + (w ? w + " 기상" : "기상 미기록") + " · " + (bed ? bed + " 취침" : "지금까지") +
+      " · 업무 " + (wk ? minsLabel(wk) : "0분") + (pct != null ? ' <span class="sum-pct">' + pct + '%</span>' : "") +
+    '</div>' +
+    '<div class="sum-track"><i style="width:' + Math.min(100, pct || 0) + '%"></i></div>' +
+    '<div class="sum-split">' +
+      '<div><span>업무</span><b>' + (wk ? minsLabel(wk) : "–") + '</b></div>' +
+      '<div><span>개인</span><b>' + (pe ? minsLabel(pe) : "–") + '</b></div>' +
+      '<div><span>멍때리기</span><b>' + (idle ? minsLabel(idle) : "–") + '</b></div>' +
+    '</div></div>';
+
+  var ch = checksForDk(TODAY_KEY);
+  var items = orderedItems(TODAY_IDX);
+  var fMs = 0, L = state.log[TODAY_KEY] || {};
+  Object.keys(L.focus || {}).forEach(function(k){ fMs += L.focus[k] || 0; });
+  var doneN = items.filter(function(t){ return ch[t.id]; }).length;
+  var cm1 = hhmmMin(cin), cm2 = hhmmMin(cout), span = "";
+  if(cm1 != null && cm2 != null){ var diff = cm2 - cm1; if(diff < 0) diff += 1440; span = durLabel(diff * 60); }
+
+  html += '<div class="sec-title">오늘 기록</div>';
+  html += sumRow("기상", (w || "미기록") + (ease ? ' <em>' + EASE_LABEL[ease] + '</em>' : ""));
+  html += sumRow("출·퇴", (cin || "–") + " → " + (cout || "–"), span);
+  html += sumRow("취침", bed || "미기록");
+  html += sumRow("집중", fMs ? minsLabel(fMs) : "–");
+  html += sumRow("루틴", doneN + " / " + items.length);
+  var untracked = aw - (wk + pe + idle);
+  html += sumRow("안 적은 시간", untracked > 60000 ? minsLabel(untracked) : "–");
+
+  var doneItems = [], todoItems = [];
+  Object.keys(CARE_LABEL).forEach(function(k){
+    var v = careOf(TODAY_KEY, k);
+    var nm = (v === true ? CARE_LABEL[k].on : (v === false ? CARE_LABEL[k].off : "미기록"));
+    if(v === true) doneItems.push({ label:CARE_LABEL[k].name, nm:nm });
+    else todoItems.push({ label:CARE_LABEL[k].name, nm:nm });
+  });
+  items.forEach(function(t){
+    var x = { label:t.text, nm:(t.due ? "~" + t.time + "까지" : t.time) };
+    if(ch[t.id]) doneItems.push(x); else todoItems.push(x);
+  });
+  html += '<div class="sec-title">오늘 한 것 <em>' + doneItems.length + '개</em></div>' +
+    '<ul class="sum-list">' + (doneItems.length ? doneItems.map(function(x){
+      return '<li><span class="mk">✓</span><span>' + esc(x.label) + '</span>' +
+        (x.nm ? '<span class="nm">' + esc(x.nm) + '</span>' : '') + '</li>';
+    }).join("") : '<li class="sum-empty">아직 없어요. 위에서 하나씩 눌러볼까요?</li>') + '</ul>';
+  html += '<div class="sec-title">안 한 것 <em>' + todoItems.length + '개</em></div>' +
+    '<ul class="sum-list">' + (todoItems.length ? todoItems.map(function(x){
+      return '<li class="off"><span class="mk">○</span><span>' + esc(x.label) + '</span>' +
+        (x.nm ? '<span class="nm">' + esc(x.nm) + '</span>' : '') + '</li>';
+    }).join("") : '<li class="sum-empty">빠진 항목이 없어요. 오늘 다 챙겼습니다.</li>') + '</ul>';
+  box.innerHTML = html;
+}
+
 document.getElementById("rangeChips").addEventListener("click", function(e){
   var b = e.target.closest("button[data-range]");
   if(!b) return;
@@ -2429,7 +2957,11 @@ function renderMemo(){
   var ch = checksForDk(dk);
   var done = items.filter(function(t){ return ch[t.id]; }).length;
   document.getElementById("memoRoutine").textContent = done + " / " + items.length;
-  document.getElementById("memoWake").textContent = L.wake || "–";
+  var mAw = awakeMs(dk);
+  document.getElementById("memoAwake").textContent = mAw ? minsLabel(mAw) : "–";
+  Array.prototype.forEach.call(document.querySelectorAll("#memoTimes input[data-f]"), function(inp){
+    setVal(inp, getTime(dk, inp.dataset.f));
+  });
 
   document.getElementById("memoFocusCount").textContent = L.sessions.length ? L.sessions.length + "건" : "";
   var sbox = document.getElementById("sessionList");
@@ -2447,7 +2979,11 @@ function renderMemo(){
 
   document.getElementById("memoNext").disabled = sameDay(memoDate, TODAY) || memoDate > TODAY;
 }
-document.getElementById("memoWakeCell").addEventListener("click", function(){ openWakeSheet(dateKey(memoDate)); });
+document.getElementById("memoTimes").addEventListener("change", function(e){
+  var inp = e.target.closest("input[data-f]");
+  if(!inp) return;
+  setTime(dateKey(memoDate), inp.dataset.f, inp.value);
+});
 
 function addNote(){
   var input = document.getElementById("noteInput");
@@ -2568,12 +3104,17 @@ document.getElementById("exportJson").addEventListener("click", function(){
 });
 document.getElementById("exportCsv").addEventListener("click", function(){
   var r = rangeStats("all");
-  var rows = [["date","weekday","wake","habit_done","work_done","hobby_done","done_total","items_total","focus_minutes","notes"]];
+  var rows = [["date","weekday","wake","wake_ease","commute_in","commute_out","bed","awake_minutes",
+    "work_minutes","personal_minutes","idle_minutes","med","inhaler","rollon",
+    "habit_done","work_done","hobby_done","done_total","items_total","focus_minutes","notes"]];
   r.list.slice().reverse().forEach(function(st){
     var L = state.log[st.dk] || {};
     var noteText = (L.notes || []).map(function(n){ return n.text; }).join(" / ");
-    rows.push([st.dk, DAYS[dayIdxOf(st.date)].name, st.wake, st.per.habit, st.per.work, st.per.hobby,
-      st.done, st.total, Math.round(st.focusMs/60000), noteText]);
+    var yn = function(v){ return v === true ? "y" : (v === false ? "n" : ""); };
+    rows.push([st.dk, DAYS[dayIdxOf(st.date)].name, st.wake, st.ease, L.commuteIn || "", L.commuteOut || "", st.bed,
+      Math.round(st.awake / 60000), Math.round(st.catMs.work / 60000), Math.round(st.catMs.personal / 60000),
+      Math.round(st.catMs.idle / 60000), yn(st.med), yn(st.inhaler), yn(st.rollon),
+      st.per.habit, st.per.work, st.per.hobby, st.done, st.total, Math.round(st.focusMs/60000), noteText]);
   });
   var csv = rows.map(function(r2){
     return r2.map(function(v){
@@ -2666,30 +3207,40 @@ document.getElementById("modeUp").addEventListener("click", function(){ setMode(
 function setTab(tab){
   ui.tab = tab;
   document.body.dataset.tab = tab;
-  ["Timer","Routine","Goals","Memo"].forEach(function(k){
+  ["Timer","Routine","Goals","Memo","Summary"].forEach(function(k){
     var el = document.getElementById("tab" + k);
     if(el) el.setAttribute("aria-selected", String(tab.toLowerCase() === k.toLowerCase()));
   });
   document.getElementById("viewTimer").hidden = tab !== "timer";
   document.getElementById("viewRoutine").hidden = tab !== "routine";
   document.getElementById("viewGoals").hidden = tab !== "goals";
+  document.getElementById("viewSummary").hidden = tab !== "summary";
   if(tab === "routine"){ renderDayTabs(); renderTasks(); }
   if(tab === "goals") renderGoals();
   if(tab === "memo") setMemoView(ui.memoView);
+  if(tab === "summary") renderSummary();
   window.scrollTo(0, 0);
 }
 document.getElementById("tabTimer").addEventListener("click", function(){ setTab("timer"); });
 document.getElementById("tabRoutine").addEventListener("click", function(){ setTab("routine"); });
 document.getElementById("tabGoals").addEventListener("click", function(){ setTab("goals"); });
 document.getElementById("tabMemo").addEventListener("click", function(){ setTab("memo"); });
+document.getElementById("tabSummary").addEventListener("click", function(){ setTab("summary"); });
+document.getElementById("sumGotoTimer").addEventListener("click", function(){ setTab("timer"); });
 
 document.addEventListener("visibilitychange", function(){
   if(document.visibilityState === "visible"){
     if(T.status === "running"){ lockScreen(); tick(); }
-    renderToday(); renderTimer(); renderWake();
+    renderToday(); renderTimer(); renderWake(); renderTrack(); renderCare();
     if(ui.memoView === "stats") renderStats(); else renderMemo();
+    if(ui.tab === "summary") renderSummary();
   }
 });
+setInterval(function(){
+  if(document.visibilityState !== "visible") return;
+  renderWake();
+  if(ui.tab === "summary") renderSummary();
+}, 60000);
 window.addEventListener("pagehide", function(){ creditSegment(); persistNow(); });
 
 var wideQuery = window.matchMedia("(min-width:900px)");
@@ -2702,6 +3253,7 @@ function renderAll(){
   invalidateTasks();
   renderCatChips(); renderWake(); renderToday(); renderDayTabs(); renderTasks();
   renderTimer(); renderRecords(); renderMemo(); renderStats(); renderGoals();
+  renderTrack(); renderCare(); renderSummary();
   renderSafeBar();
   document.getElementById("customMin").value = "";
 }
